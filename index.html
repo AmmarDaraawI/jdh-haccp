@@ -53,7 +53,6 @@
             font-family: 'Cairo', sans-serif;
             background-color: #faf7f8;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -68,7 +67,6 @@
         .jdh-header-gradient {
             background: linear-gradient(135deg, #430819 0%, #6e112c 55%, #530b20 100%);
         }
-        /* Print Styles for Health Inspection & QR Stickers */
         @media print {
             body * {
                 visibility: hidden;
@@ -115,13 +113,11 @@
 
                 <!-- Quick Action Buttons -->
                 <div class="flex items-center gap-1.5 sm:gap-2">
-                    <!-- Manager Lock Status Button -->
                     <button onclick="toggleManagerLock()" id="manager-lock-btn" class="bg-jdh-950/60 hover:bg-jdh-900 border border-gold-500/30 text-jdh-200 px-2.5 py-2 rounded-xl transition flex items-center gap-1.5 text-xs font-bold" title="صلاحية المدير">
                         <i data-lucide="lock" id="manager-lock-icon" class="w-4 h-4 text-gold-400"></i>
                         <span id="manager-lock-text" class="hidden sm:inline">وضع الشيف</span>
                     </button>
 
-                    <!-- Manager Notifications Bell -->
                     <button onclick="openNotificationsModal()" class="relative bg-jdh-950/60 hover:bg-jdh-900 border border-jdh-700/70 text-jdh-100 p-2.5 rounded-xl transition" title="إشعارات المدير التلقائية">
                         <i data-lucide="bell" class="w-5 h-5"></i>
                         <span id="notif-badge" class="hidden absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] font-extrabold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center border-2 border-jdh-900 animate-pulse">0</span>
@@ -149,7 +145,7 @@
 
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 no-print">
-        
+
         <!-- KPI Summary Cards -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6" id="kpi-section">
             <!-- Populated via JS -->
@@ -210,7 +206,6 @@
 
         <!-- TAB 2: Official Monthly HACCP Log Table -->
         <div id="view-logs" class="hidden space-y-4">
-            <!-- Toolbar & Filters -->
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-jdh-200/70 space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div>
@@ -238,11 +233,10 @@
                     <!-- Populated via JS -->
                 </div>
 
-                <!-- Filters Row (Month Selector + Search + Unit + Shift + Status) -->
+                <!-- Filters Row -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-100">
                     <div class="relative">
                         <select id="filter-month" onchange="onMonthFilterChange()" class="w-full px-3 py-2 bg-jdh-50 border-2 border-jdh-300 text-jdh-950 font-extrabold rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-jdh-600">
-                            <!-- Populated dynamically with available months -->
                         </select>
                     </div>
                     <div class="relative">
@@ -281,7 +275,6 @@
                             </tr>
                         </thead>
                         <tbody id="logs-table-body" class="divide-y divide-slate-100 text-sm">
-                            <!-- Populated by JS -->
                         </tbody>
                     </table>
                 </div>
@@ -312,7 +305,6 @@
             </div>
 
             <div id="qr-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- Populated by JS -->
             </div>
         </div>
 
@@ -339,7 +331,6 @@
                     </button>
                 </form>
                 <div id="staff-manage-chips" class="flex flex-wrap gap-2 pt-1">
-                    <!-- Populated via JS -->
                 </div>
             </div>
 
@@ -362,7 +353,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="schedule-inputs-grid">
-                    <!-- Populated via JS -->
                 </div>
             </div>
 
@@ -379,13 +369,11 @@
             </div>
 
             <div id="manage-units-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Populated by JS -->
             </div>
         </div>
 
         <!-- TAB 5: Manager Dashboard & Kitchen Oversight (STRICTLY PIN PROTECTED) -->
         <div id="view-manager" class="hidden space-y-6">
-            <!-- Manager Settings & Auto-Notification Config -->
             <div class="jdh-header-gradient text-white p-5 rounded-2xl shadow-lg border border-gold-500/40 space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/15 pb-4">
                     <div class="flex items-center gap-3">
@@ -450,7 +438,6 @@
             <!-- Kitchen Filter Bar -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-jdh-200/70 shadow-sm">
                 <div class="flex items-center gap-2 flex-wrap" id="kitchen-filter-pills">
-                    <!-- Populated via JS -->
                 </div>
                 <div class="flex items-center gap-2 text-xs font-bold text-slate-600 shrink-0">
                     <span>تاريخ المتابعة:</span>
@@ -460,19 +447,14 @@
 
             <!-- Kitchens Compliance Cards & 3-Readings Matrix + 7-Reading Trend -->
             <div id="manager-kitchens-container" class="space-y-5">
-                <!-- Populated via JS -->
             </div>
         </div>
 
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 1: Temperature Entry Modal (Triggered via QR Scan or Button)    -->
-    <!-- ===================================================================== -->
+    <!-- MODAL 1: Temperature Entry Modal -->
     <div id="log-modal" class="fixed inset-0 bg-jdh-950/70 backdrop-blur-sm z-40 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
         <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-            
-            <!-- Modal Header -->
             <div class="jdh-header-gradient text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-gold-500/40">
                 <div class="flex items-center gap-2.5">
                     <div id="modal-qr-badge" class="hidden bg-gold-500/20 text-gold-300 border border-gold-400/40 px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
@@ -486,26 +468,19 @@
                 </button>
             </div>
 
-            <!-- Modal Body (Scrollable) -->
             <form id="temp-log-form" onsubmit="handleLogSubmit(event)" class="p-5 space-y-4 overflow-y-auto">
-                
-                <!-- Unit Selection -->
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 mb-1.5">البراد / المجمد المستهدف <span class="text-red-500">*</span></label>
                     <select id="log-unit-select" onchange="onLogUnitChange()" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-jdh-600">
-                        <!-- Options injected via JS -->
                     </select>
                     <div id="unit-limit-hint" class="mt-1.5 text-xs font-semibold text-slate-500 flex items-center gap-1.5">
-                        <!-- Dynamic limit info -->
                     </div>
                 </div>
 
-                <!-- Shift & Timestamp Row -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-extrabold text-slate-700 mb-1.5">فترة الفحص (من الـ 3 قراءات) <span class="text-red-500">*</span></label>
                         <select id="log-shift" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-sm focus:outline-none focus:ring-2 focus:ring-jdh-600">
-                            <!-- Dynamically populated from scheduleTimes -->
                         </select>
                     </div>
                     <div>
@@ -514,7 +489,6 @@
                     </div>
                 </div>
 
-                <!-- Temperature Input with Quick Stepper -->
                 <div class="bg-jdh-50/60 p-4 rounded-2xl border border-jdh-200/80">
                     <label class="block text-xs font-extrabold text-jdh-950 mb-2 text-center">درجة الحرارة المقاسة (°C) <span class="text-red-500">*</span></label>
                     <div class="flex items-center justify-center gap-3">
@@ -530,13 +504,10 @@
                         </button>
                     </div>
 
-                    <!-- Live HACCP Status Feedback Banner -->
                     <div id="live-haccp-feedback" class="mt-3 p-3 rounded-xl text-center text-xs sm:text-sm font-bold transition-all hidden">
-                        <!-- Dynamically updated -->
                     </div>
                 </div>
 
-                <!-- Corrective Action Box (Shown automatically when Warning or Danger) -->
                 <div id="corrective-action-container" class="hidden bg-red-50/90 border border-red-200 p-3.5 rounded-2xl space-y-2.5">
                     <div class="flex items-center gap-2 text-red-800 font-extrabold text-xs sm:text-sm">
                         <i data-lucide="alert-triangle" class="w-4 h-4 text-red-600 shrink-0"></i>
@@ -553,22 +524,18 @@
                     <input type="text" id="log-corrective-text" placeholder="تفاصيل الإجراء التصحيحي المتخذ..." class="w-full px-3 py-2 bg-white border border-red-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
                 </div>
 
-                <!-- Staff Name with Quick-Tap Chips -->
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الموظف / الشيف المسؤول <span class="text-red-500">*</span></label>
                     <div id="log-staff-quick-chips" class="flex flex-wrap gap-1.5 mb-2">
-                        <!-- Populated via JS -->
                     </div>
                     <input type="text" id="log-staff-name" required placeholder="اختر اسمك بالأعلى أو اكتبه هنا..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-jdh-600">
                 </div>
 
-                <!-- Optional Notes -->
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 mb-1.5">ملاحظات إضافية (اختياري)</label>
                     <input type="text" id="log-notes" placeholder="مثال: تم استلام شحنة لحوم جديدة..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-jdh-600">
                 </div>
 
-                <!-- Submit Button -->
                 <div class="pt-2 flex items-center gap-2">
                     <button type="button" onclick="closeLogModal()" class="w-1/3 py-3 rounded-xl font-bold text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
                         إلغاء
@@ -582,9 +549,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 2: Add / Edit Refrigerator Unit Modal                           -->
-    <!-- ===================================================================== -->
+    <!-- MODAL 2: Add / Edit Refrigerator Unit Modal -->
     <div id="unit-modal" class="fixed inset-0 bg-jdh-950/70 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4 no-print">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
             <div class="jdh-header-gradient text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
@@ -639,9 +604,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 3: Manager Automatic Notifications Center                       -->
-    <!-- ===================================================================== -->
+    <!-- MODAL 3: Manager Automatic Notifications Center -->
     <div id="notifications-modal" class="fixed inset-0 bg-jdh-950/70 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
         <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
             <div class="jdh-header-gradient text-white px-5 py-4 flex items-center justify-between shrink-0 border-b border-gold-500/40">
@@ -668,14 +631,11 @@
             </div>
 
             <div id="notifications-list" class="p-4 space-y-3 overflow-y-auto flex-1">
-                <!-- Populated via JS -->
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 4: Manager PIN Authentication Modal                             -->
-    <!-- ===================================================================== -->
+    <!-- MODAL 4: Manager PIN Authentication Modal -->
     <div id="pin-modal" class="fixed inset-0 bg-jdh-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden">
             <div class="jdh-header-gradient text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
@@ -699,9 +659,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 5: Smart Confirmation Dialog (Prevent Accidental Deletes)       -->
-    <!-- ===================================================================== -->
+    <!-- MODAL 5: Smart Confirmation Dialog -->
     <div id="confirm-modal" class="fixed inset-0 bg-jdh-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden p-5 space-y-4 text-center">
             <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto">
@@ -718,9 +676,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 6: Clear Old / Monthly Logs Manager Modal                       -->
-    <!-- ===================================================================== -->
+    <!-- MODAL 6: Clear Old / Monthly Logs Manager Modal -->
     <div id="clear-logs-modal" class="fixed inset-0 bg-jdh-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
             <div class="jdh-header-gradient text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
@@ -735,7 +691,6 @@
             <div class="p-5 space-y-3">
                 <p class="text-xs text-slate-600 leading-relaxed">اختر نطاق القراءات التي تريد حذفها نهائياً من قاعدة البيانات السحابية (يُفضل تصدير Excel أولاً للأرشفة):</p>
 
-                <!-- Option 1: Older months only -->
                 <button type="button" onclick="requestBulkClear('previous_months')" class="w-full text-right p-3.5 rounded-2xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100/80 transition flex items-center justify-between gap-3">
                     <div>
                         <div class="font-extrabold text-sm text-amber-950">مسح الأشهر السابقة فقط</div>
@@ -744,7 +699,6 @@
                     <span id="clear-count-prev" class="px-2.5 py-1 rounded-xl bg-white border border-amber-200 text-xs font-extrabold text-amber-900 shrink-0">0</span>
                 </button>
 
-                <!-- Option 2: Currently selected month -->
                 <button type="button" onclick="requestBulkClear('selected_month')" id="clear-btn-selected-month" class="w-full text-right p-3.5 rounded-2xl border border-jdh-200 bg-jdh-50/70 hover:bg-jdh-100/80 transition flex items-center justify-between gap-3">
                     <div>
                         <div class="font-extrabold text-sm text-jdh-950" id="clear-selected-month-label">مسح سجل الشهر المحدد فقط</div>
@@ -753,11 +707,10 @@
                     <span id="clear-count-selected" class="px-2.5 py-1 rounded-xl bg-white border border-jdh-200 text-xs font-extrabold text-jdh-900 shrink-0">0</span>
                 </button>
 
-                <!-- Option 3: Clear ALL logs -->
                 <button type="button" onclick="requestBulkClear('all_logs')" class="w-full text-right p-3.5 rounded-2xl border border-red-200 bg-red-50/80 hover:bg-red-100 transition flex items-center justify-between gap-3">
                     <div>
                         <div class="font-extrabold text-sm text-red-900">مسح كل السجل بالكامل (تصفير)</div>
-                        <div class="text-[11px] text-red-700 mt-0.5">يحذف جميع القراءات المسجلة (مثالي بعد انتهاء الاختبار)</div>
+                        <div class="text-[11px] text-red-700 mt-0.5">يحذف جميع القراءات المسجلة</div>
                     </div>
                     <span id="clear-count-all" class="px-2.5 py-1 rounded-xl bg-white border border-red-200 text-xs font-extrabold text-red-700 shrink-0">0</span>
                 </button>
@@ -769,16 +722,14 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- HIDDEN PRINT AREA (For Health Inspection Report & QR Stickers)        -->
-    <!-- ===================================================================== -->
+    <!-- HIDDEN PRINT AREA -->
     <div id="print-area" class="hidden"></div>
 
-    <!-- Application Logic with Real-Time Cloud Sync -->
+    <!-- Application Logic with Real-Time Cloud Sync (Production - Zero Auto-Seeding) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
         // إعدادات Firebase الخاصة بفندق جوليا دومنا (مشروع JDH PROJECT)
@@ -801,36 +752,41 @@
             }
         }
 
+        // Local cache helpers (stores ONLY real synced cloud data, never fake defaults)
+        function readCache(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function writeCache(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {}
+        }
+
         // ==========================================
         // 1. CLOUD INITIALIZATION & STATE MANAGEMENT
         // ==========================================
         const appId = 'jdh-haccp-v1';
-        const hasManualConfig = MANUAL_FIREBASE_CONFIG.apiKey && !MANUAL_FIREBASE_CONFIG.apiKey.includes("PUT_YOUR");
-
-        let firebaseConfig = null;
-        try {
-            if (hasManualConfig) {
-                firebaseConfig = MANUAL_FIREBASE_CONFIG;
-            } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                firebaseConfig = typeof __firebase_config === 'string'
-                    ? JSON.parse(__firebase_config)
-                    : __firebase_config;
-            }
-        } catch (err) {
-            console.error('Invalid firebase config:', err);
-            firebaseConfig = hasManualConfig ? MANUAL_FIREBASE_CONFIG : null;
-        }
+        const firebaseConfig = MANUAL_FIREBASE_CONFIG;
 
         let app = null;
         let db = null;
         let auth = null;
         let currentUser = null;
         let isInitialAlertsLoad = true;
+        let hasLoadedCloudUnits = false;
+        let hasLoadedCloudSettings = false;
         let lastStaffName = localStorage.getItem('jdh_last_staff') || '';
         let pendingScannedUnitId = null;
         let currentActiveTab = 'dashboard';
 
-        // Monthly filter state (defaults to current YYYY-MM)
         function getCurrentMonthKey() {
             const now = new Date();
             return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
@@ -851,13 +807,13 @@
         let pendingPinCallback = null;
         let pendingConfirmCallback = null;
 
-        const defaultSchedule = [
+        const baseScheduleFallback = [
             { id: 'slot1', name: 'القراءة الأولى (الصباحية)', time: '08:00' },
             { id: 'slot2', name: 'القراءة الثانية (الظهيرة)', time: '14:00' },
             { id: 'slot3', name: 'القراءة الثالثة (المسائية)', time: '20:00' }
         ];
 
-        const defaultManagerConfig = {
+        const baseManagerFallback = {
             name: 'مدير الجودة والعمليات',
             phone: '',
             maxDiffThreshold: 3.0,
@@ -865,52 +821,16 @@
             pin: '102030'
         };
 
-        const defaultStaffList = [
-            'الشيف عمار',
-            'الشيف سامر العلي',
-            'الشيف ريم حسن',
-            'الشيف أحمد محمود'
-        ];
-
-        const defaultUnits = [
-            { id: 'FRG-01', name: 'براد اللحوم والدواجن الطازجة', kitchen: 'المطبخ الرئيسي', location: 'قسم الجزارة والتحضير', type: 'chiller', minTemp: 0, idealTemp: 2, maxTemp: 4 },
-            { id: 'FRG-02', name: 'براد الألبان والأجبان', kitchen: 'المطبخ البارد', location: 'قسم السلطات والألبان', type: 'chiller', minTemp: 0, idealTemp: 2.5, maxTemp: 4 },
-            { id: 'FRG-03', name: 'براد الخضار والفواكه', kitchen: 'المطبخ البارد', location: 'قسم التحضير الأولي', type: 'chiller', minTemp: 1, idealTemp: 3, maxTemp: 5 },
-            { id: 'FRG-04', name: 'براد الحلويات والكريمة', kitchen: 'مطبخ الحلويات', location: 'ركن التزيين والتبريد', type: 'chiller', minTemp: 0, idealTemp: 2, maxTemp: 4 },
-            { id: 'FRZ-01', name: 'مجمد اللحوم والدواجن الرئيسي', kitchen: 'المستودع المركزي', location: 'غرفة التجميد 1', type: 'freezer', minTemp: -25, idealTemp: -20, maxTemp: -18 },
-            { id: 'FRZ-02', name: 'مجمد المأكولات البحرية', kitchen: 'المطبخ الرئيسي', location: 'المطبخ الساخن', type: 'freezer', minTemp: -25, idealTemp: -19, maxTemp: -18 }
-        ];
-
-        function generateInitialLogs() {
-            const now = new Date();
-            const todayStr = now.toISOString().split('T')[0];
-            return [
-                {
-                    id: 'LOG-101',
-                    unitId: 'FRG-01',
-                    timestamp: `${todayStr}T08:15`,
-                    shiftId: 'slot1',
-                    shift: 'القراءة الأولى (الصباحية)',
-                    temp: 2.4,
-                    status: 'safe',
-                    correctiveAction: '',
-                    staff: 'الشيف سامر العلي',
-                    notes: 'تم فحص الرفوف وترتيب اللحوم'
-                }
-            ];
-        }
-
-        // Live state synced with cloud database
-        let units = [...defaultUnits];
-        let logs = [];
-        let scheduleTimes = [...defaultSchedule];
-        let staffList = [...defaultStaffList];
-        let managerConfig = { ...defaultManagerConfig };
+        // Start ONLY from cached real hotel data (empty if first visit until Firebase responds)
+        let units = readCache('jdh_cache_units', []);
+        let logs = readCache('jdh_cache_logs', []);
+        let scheduleTimes = readCache('jdh_cache_schedule', baseScheduleFallback);
+        let staffList = readCache('jdh_cache_staff', []);
+        let managerConfig = { ...baseManagerFallback, ...readCache('jdh_cache_manager', {}) };
         let managerAlerts = [];
         let activeKitchenFilter = 'all';
         let activeDashboardKitchen = 'all';
 
-        // Strict public shared data path helpers
         function getPublicCollection(colName) {
             return collection(db, 'artifacts', appId, 'public', 'data', colName);
         }
@@ -1043,9 +963,12 @@
             if (typeof cb === 'function') cb();
         }
 
-        // Cloud write operations (guarded by auth)
+        // Cloud write operations (strictly guarded by auth)
         async function saveUnitToCloud(unitObj) {
-            if (!currentUser || !db) return;
+            if (!currentUser || !db) {
+                showToast('غير متصل بالسحابة حالياً — يرجى التحقق من الإنترنت', 'warning');
+                return;
+            }
             try {
                 await setDoc(getPublicDoc('units', unitObj.id), unitObj);
             } catch (err) {
@@ -1065,7 +988,10 @@
         }
 
         async function saveLogToCloud(logObj) {
-            if (!currentUser || !db) return;
+            if (!currentUser || !db) {
+                showToast('غير متصل بالسحابة حالياً — يرجى التحقق من الإنترنت', 'warning');
+                return;
+            }
             try {
                 await setDoc(getPublicDoc('logs', logObj.id), logObj);
             } catch (err) {
@@ -1102,7 +1028,10 @@
         }
 
         async function saveScheduleToCloud(slots) {
-            if (!currentUser || !db) return;
+            if (!currentUser || !db || !hasLoadedCloudSettings) {
+                showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة قبل الحفظ', 'warning');
+                return;
+            }
             try {
                 await setDoc(getPublicDoc('settings', 'schedule'), { slots });
             } catch (err) {
@@ -1112,7 +1041,10 @@
         }
 
         async function saveStaffListToCloud(names) {
-            if (!currentUser || !db) return;
+            if (!currentUser || !db || !hasLoadedCloudSettings) {
+                showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة قبل الحفظ', 'warning');
+                return;
+            }
             try {
                 await setDoc(getPublicDoc('settings', 'staff'), { names });
             } catch (err) {
@@ -1122,7 +1054,10 @@
         }
 
         async function saveManagerConfigToCloud(cfg) {
-            if (!currentUser || !db) return;
+            if (!currentUser || !db || !hasLoadedCloudSettings) {
+                showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة قبل الحفظ', 'warning');
+                return;
+            }
             try {
                 await setDoc(getPublicDoc('settings', 'manager'), cfg);
             } catch (err) {
@@ -1131,26 +1066,6 @@
             }
         }
 
-        // Seed initial data once if cloud database is empty
-        async function seedCloudIfEmpty() {
-            if (!currentUser || !db) return;
-            try {
-                const unitsSnap = await getDocs(getPublicCollection('units'));
-                if (unitsSnap.empty) {
-                    const promises = [];
-                    defaultUnits.forEach(u => promises.push(setDoc(getPublicDoc('units', u.id), u)));
-                    generateInitialLogs().forEach(l => promises.push(setDoc(getPublicDoc('logs', l.id), l)));
-                    promises.push(setDoc(getPublicDoc('settings', 'schedule'), { slots: defaultSchedule }));
-                    promises.push(setDoc(getPublicDoc('settings', 'staff'), { names: defaultStaffList }));
-                    promises.push(setDoc(getPublicDoc('settings', 'manager'), defaultManagerConfig));
-                    await Promise.all(promises);
-                }
-            } catch (err) {
-                console.error('Seed check error:', err);
-            }
-        }
-
-        // Sync open log modal dropdowns if live cloud updates arrive while modal is open
         function syncOpenLogModalSelects() {
             const modal = document.getElementById('log-modal');
             if (!modal || modal.classList.contains('hidden')) return;
@@ -1178,12 +1093,13 @@
             renderQuickStaffChips();
         }
 
-        // Attach real-time listeners after authentication
+        // Attach real-time listeners after authentication (NEVER seeds fake/default data)
         function attachRealtimeListeners() {
             if (!currentUser || !db) return;
 
             // 1. Units listener
             onSnapshot(getPublicCollection('units'), (snap) => {
+                hasLoadedCloudUnits = true;
                 const fetched = [];
                 snap.forEach(d => {
                     const u = d.data();
@@ -1193,13 +1109,11 @@
                         idealTemp: typeof u.idealTemp === 'number' ? u.idealTemp : (u.type === 'freezer' ? -19 : 2)
                     });
                 });
-                if (fetched.length > 0) {
-                    units = fetched.sort((a, b) => a.id.localeCompare(b.id));
-                }
+                units = fetched.sort((a, b) => a.id.localeCompare(b.id));
+                writeCache('jdh_cache_units', units);
                 refreshAllViews();
                 syncOpenLogModalSelects();
 
-                // Open scanned QR modal AFTER real cloud units are loaded
                 if (pendingScannedUnitId) {
                     const targetId = pendingScannedUnitId;
                     pendingScannedUnitId = null;
@@ -1207,7 +1121,7 @@
                 }
             }, (err) => {
                 console.error('Units listener error:', err);
-                setCloudStatus('error', 'خطأ في مزامنة الوحدات');
+                setCloudStatus('error', 'خطأ في مزامنة الوحدات — تحقق من الإنترنت');
             });
 
             // 2. Logs listener
@@ -1215,6 +1129,7 @@
                 const fetched = [];
                 snap.forEach(d => fetched.push(d.data()));
                 logs = fetched.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+                writeCache('jdh_cache_logs', logs);
                 refreshAllViews();
             }, (err) => {
                 console.error('Logs listener error:', err);
@@ -1247,16 +1162,20 @@
 
             // 4. Settings listener (schedule, staff & manager config)
             onSnapshot(getPublicCollection('settings'), (snap) => {
+                hasLoadedCloudSettings = true;
                 snap.forEach(d => {
                     if (d.id === 'schedule' && Array.isArray(d.data().slots)) {
                         scheduleTimes = d.data().slots;
+                        writeCache('jdh_cache_schedule', scheduleTimes);
                     }
                     if (d.id === 'staff' && Array.isArray(d.data().names)) {
                         staffList = d.data().names;
+                        writeCache('jdh_cache_staff', staffList);
                     }
                     if (d.id === 'manager') {
-                        managerConfig = { ...defaultManagerConfig, ...d.data() };
+                        managerConfig = { ...baseManagerFallback, ...d.data() };
                         if (!managerConfig.pin) managerConfig.pin = '102030';
+                        writeCache('jdh_cache_manager', managerConfig);
                     }
                 });
                 refreshAllViews();
@@ -1266,25 +1185,7 @@
             });
         }
 
-        function activateLocalFallback(statusMsg) {
-            setCloudStatus('error', statusMsg);
-            const userIdDisplay = document.getElementById('session-user-id');
-            if (userIdDisplay) userIdDisplay.textContent = 'local-preview';
-            if (logs.length === 0) logs = generateInitialLogs();
-            refreshAllViews();
-            if (pendingScannedUnitId) {
-                const targetId = pendingScannedUnitId;
-                pendingScannedUnitId = null;
-                openLogModal(targetId, true);
-            }
-        }
-
         async function initCloudSync() {
-            if (!firebaseConfig) {
-                activateLocalFallback('وضع العرض المحلي');
-                return;
-            }
-
             try {
                 app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
@@ -1302,13 +1203,18 @@
                 if (userIdDisplay) userIdDisplay.textContent = currentUser.uid;
 
                 setCloudStatus('connected', 'متصل بالسحابة • المزامنة اللحظية مفعّلة لفندق جوليا دومنا');
-
-                await seedCloudIfEmpty();
                 attachRealtimeListeners();
             } catch (err) {
                 console.error('Cloud auth/init error:', err);
-                activateLocalFallback('تعذر الاتصال بالسحابة حالياً — تم تفعيل الوضع المحلي');
-                showToast('حدث خطأ أثناء الاتصال بقاعدة البيانات السحابية، يعمل النظام محلياً الآن', 'warning');
+                setCloudStatus('error', 'تعذر الاتصال بالسحابة — تحقق من الإنترنت (يتم عرض آخر نسخة محفوظة)');
+                const userIdDisplay = document.getElementById('session-user-id');
+                if (userIdDisplay) userIdDisplay.textContent = 'offline';
+                showToast('تعذر الاتصال بـ Firebase حالياً، تأكد من اتصال الإنترنت ثم حدّث الصفحة', 'warning');
+                if (pendingScannedUnitId && units.length > 0) {
+                    const targetId = pendingScannedUnitId;
+                    pendingScannedUnitId = null;
+                    openLogModal(targetId, true);
+                }
             }
         }
 
@@ -1642,6 +1548,7 @@
             showConfirmModal(title, desc, async () => {
                 const idsToDelete = new Set(targetLogs.map(l => l.id));
                 logs = logs.filter(l => !idsToDelete.has(l.id));
+                writeCache('jdh_cache_logs', logs);
                 refreshAllViews();
                 showToast(`جاري مسح ${targetLogs.length} قراءة من السحابة...`, 'info');
 
@@ -1767,7 +1674,7 @@
         }
 
         // ==========================================
-        // 3. UI RENDERING & TABS (STRICT PIN GATE FOR MANAGER TAB)
+        // 3. UI RENDERING & TABS
         // ==========================================
         function activateTabUI(tabId) {
             currentActiveTab = tabId;
@@ -1888,6 +1795,17 @@
                 `;
             }
 
+            if (units.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-jdh-200/70 p-10 text-center text-slate-500">
+                        <i data-lucide="${hasLoadedCloudUnits ? 'snowflake' : 'loader-2'}" class="w-10 h-10 mx-auto mb-3 text-jdh-700 ${hasLoadedCloudUnits ? '' : 'animate-spin'}"></i>
+                        <p class="font-extrabold text-slate-800">${hasLoadedCloudUnits ? 'لا توجد برادات مضافة بعد' : 'جاري جلب برادات فندق جوليا دومنا من السحابة...'}</p>
+                        <p class="text-xs mt-1">${hasLoadedCloudUnits ? 'يمكنك إضافة البرادات من تبويب "الوحدات والطاقم".' : 'يرجى الانتظار لحظة.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
             const visibleUnits = activeDashboardKitchen === 'all'
                 ? units
                 : units.filter(u => u.kitchen === activeDashboardKitchen);
@@ -1957,7 +1875,6 @@
                             </p>
                         </div>
 
-                        <!-- 3 Daily Readings Progress -->
                         <div class="mt-4 flex items-center gap-1.5">
                             ${slotsHTML}
                         </div>
@@ -2024,7 +1941,6 @@
 
             const filtered = getFilteredLogsList();
 
-            // Render Monthly Summary Strip
             if (summaryStrip) {
                 const monthLogs = selectedMonthKey === 'all'
                     ? logs
@@ -2172,12 +2088,10 @@
                         <h3 class="font-extrabold text-base text-slate-900">${unit.name}</h3>
                         <p class="text-xs text-slate-500 mb-3">${unit.kitchen} — ${unit.location}</p>
 
-                        <!-- QR Code Canvas Wrapper -->
                         <div onclick="openLogModal('${unit.id}', true)" title="اضغط لمحاكاة مسح الكود" class="cursor-pointer p-3 bg-white border-2 border-dashed border-jdh-300 hover:border-jdh-700 rounded-2xl transition">
                             <div id="qr-target-${unit.id}" class="flex items-center justify-center"></div>
                         </div>
 
-                        <!-- Embedded Details Summary Box -->
                         <div class="w-full mt-4 bg-jdh-50/60 border border-jdh-100 rounded-xl p-3 text-right text-xs space-y-1.5">
                             <div class="flex justify-between">
                                 <span class="text-slate-500 font-semibold">الحرارة المثالية:</span>
@@ -2244,8 +2158,13 @@
             if (!name) return;
 
             requireManagerPin('أدخل رمز المدير لإضافة اسم جديد لقائمة الطاقم:', () => {
+                if (!hasLoadedCloudSettings) {
+                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
+                    return;
+                }
                 if (!staffList.includes(name)) {
                     staffList.push(name);
+                    writeCache('jdh_cache_staff', staffList);
                     saveStaffListToCloud(staffList);
                     renderStaffManageChips();
                     showToast(`تمت إضافة "${name}" لقائمة الشيفات`, 'success');
@@ -2258,8 +2177,13 @@
             const name = staffList[idx];
             if (!name) return;
             requireManagerPin('أدخل رمز المدير لحذف اسم من قائمة الطاقم:', () => {
+                if (!hasLoadedCloudSettings) {
+                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
+                    return;
+                }
                 showConfirmModal('حذف اسم من الطاقم', `هل أنت متأكد من حذف "${name}" من قائمة الاختيار السريع؟`, () => {
                     staffList.splice(idx, 1);
+                    writeCache('jdh_cache_staff', staffList);
                     saveStaffListToCloud(staffList);
                     renderStaffManageChips();
                     showToast('تم حذف الاسم من القائمة', 'info');
@@ -2305,11 +2229,16 @@
 
         function saveScheduleSettings() {
             requireManagerPin('أدخل رمز المدير لتعديل أوقات الفحص اليومية:', () => {
+                if (!hasLoadedCloudSettings) {
+                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
+                    return;
+                }
                 scheduleTimes = scheduleTimes.map((slot, idx) => ({
                     id: slot.id,
                     name: document.getElementById(`sched-name-${idx}`).value.trim() || slot.name,
                     time: document.getElementById(`sched-time-${idx}`).value || slot.time
                 }));
+                writeCache('jdh_cache_schedule', scheduleTimes);
                 saveScheduleToCloud(scheduleTimes);
                 refreshAllViews();
                 showToast('تم حفظ ومزامنة أوقات القراءات الثلاث اليومية بنجاح', 'success');
@@ -2317,7 +2246,6 @@
         }
 
         function renderManagerDashboard() {
-            // Never populate or expose any manager info unless unlocked with PIN
             if (!isManagerUnlocked) {
                 clearManagerViewData();
                 return;
@@ -2464,6 +2392,10 @@
 
         function saveManagerSettings() {
             requireManagerPin('أدخل رمز المدير لحفظ إعدادات المدير ورمز القفل:', () => {
+                if (!hasLoadedCloudSettings) {
+                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
+                    return;
+                }
                 const newPin = document.getElementById('mgr-pin').value.trim();
                 managerConfig = {
                     name: document.getElementById('mgr-name').value.trim() || 'مدير الجودة والعمليات',
@@ -2472,6 +2404,7 @@
                     soundEnabled: document.getElementById('mgr-sound-toggle').checked,
                     pin: newPin.length >= 4 ? newPin : (managerConfig.pin || '102030')
                 };
+                writeCache('jdh_cache_manager', managerConfig);
                 saveManagerConfigToCloud(managerConfig);
                 showToast('تم حفظ ومزامنة إعدادات المدير بنجاح', 'success');
             });
@@ -2539,6 +2472,10 @@
         }
 
         function openLogModal(preselectedUnitId = null, isFromQR = false, preselectedSlotId = null) {
+            if (units.length === 0) {
+                showToast('جاري تحميل البرادات من السحابة، يرجى المحاولة بعد ثوانٍ', 'warning');
+                return;
+            }
             const select = document.getElementById('log-unit-select');
             select.innerHTML = units.map(u => `<option value="${u.id}">${u.name} (${u.id}) — ${u.kitchen}</option>`).join('');
 
@@ -2677,6 +2614,7 @@
             };
 
             logs.unshift(newLog);
+            writeCache('jdh_cache_logs', logs);
             lastStaffName = staff;
             try { localStorage.setItem('jdh_last_staff', staff); } catch (e) {}
             saveLogToCloud(newLog);
@@ -2709,6 +2647,7 @@
             requireManagerPin('أدخل رمز المدير لحذف هذه القراءة من السجل:', () => {
                 showConfirmModal('تأكيد حذف القراءة', 'هل أنت متأكد من حذف هذه القراءة نهائياً من سجل HACCP السحابي؟', () => {
                     logs = logs.filter(l => l.id !== logId);
+                    writeCache('jdh_cache_logs', logs);
                     deleteLogFromCloud(logId);
                     refreshAllViews();
                     showToast('تم حذف القراءة من السجل السحابي', 'info');
@@ -2717,7 +2656,7 @@
         }
 
         // ==========================================
-        // 5. UNIT MANAGEMENT (ADD / EDIT / DELETE - PROTECTED BY PIN)
+        // 5. UNIT MANAGEMENT (ADD / EDIT / DELETE)
         // ==========================================
         function openUnitModal(unitId = null) {
             const reason = unitId ? 'أدخل رمز المدير لتعديل بيانات البراد:' : 'أدخل رمز المدير لإضافة براد أو مجمد جديد:';
@@ -2782,6 +2721,7 @@
                 if (idx !== -1) {
                     const updatedUnit = { ...units[idx], name, kitchen, location, type, minTemp, idealTemp, maxTemp };
                     units[idx] = updatedUnit;
+                    writeCache('jdh_cache_units', units);
                     saveUnitToCloud(updatedUnit);
                 }
                 showToast('تم تحديث ومزامنة بيانات الوحدة بنجاح', 'success');
@@ -2790,6 +2730,7 @@
                 const newId = `${prefix}-${String(Date.now()).slice(-3)}`;
                 const newUnit = { id: newId, name, kitchen, location, type, minTemp, idealTemp, maxTemp };
                 units.push(newUnit);
+                writeCache('jdh_cache_units', units);
                 saveUnitToCloud(newUnit);
                 showToast('تمت إضافة الوحدة الجديدة ومزامنتها وتوليد QR لها', 'success');
             }
@@ -2807,6 +2748,7 @@
             requireManagerPin('أدخل رمز المدير لحذف هذا البراد:', () => {
                 showConfirmModal('تأكيد حذف الوحدة', `هل أنت متأكد من حذف "${target ? target.name : unitId}" نهائياً من النظام؟`, () => {
                     units = units.filter(u => u.id !== unitId);
+                    writeCache('jdh_cache_units', units);
                     deleteUnitFromCloud(unitId);
                     refreshAllViews();
                     showToast('تم حذف الوحدة من جميع الأجهزة', 'info');
@@ -2815,7 +2757,7 @@
         }
 
         // ==========================================
-        // 6. EXPORT CSV & PRINT REPORTS (MONTHLY-AWARE & BRANDED)
+        // 6. EXPORT CSV & PRINT REPORTS
         // ==========================================
         function exportToCSV() {
             const targetLogs = getFilteredLogsList();
@@ -2984,7 +2926,6 @@
         }
 
         function populateFilterDropdowns() {
-            // 1. Month dropdown (always includes current month + all months found in logs + "all")
             const filterMonth = document.getElementById('filter-month');
             if (filterMonth) {
                 const monthSet = new Set([getCurrentMonthKey()]);
@@ -3003,7 +2944,6 @@
                 filterMonth.value = selectedMonthKey;
             }
 
-            // 2. Unit dropdown
             const filterUnit = document.getElementById('filter-unit');
             if (filterUnit) {
                 const currentVal = filterUnit.value;
@@ -3012,7 +2952,6 @@
                 filterUnit.value = currentVal || 'all';
             }
 
-            // 3. Shift dropdown
             const filterShift = document.getElementById('filter-shift');
             if (filterShift) {
                 const curShift = filterShift.value;
@@ -3043,7 +2982,6 @@
             safeLucideIcons();
         }
 
-        // Expose all handlers to global window scope for HTML onclick/onchange events
         Object.assign(window, {
             toggleManagerLock,
             closePinModal,
@@ -3098,7 +3036,6 @@
                 });
             }
 
-            // Capture scanned QR parameter (?unit=...) and wait for cloud units before opening modal
             const urlParams = new URLSearchParams(window.location.search);
             const scannedUnitId = urlParams.get('unit');
             if (scannedUnitId) {
@@ -3106,7 +3043,6 @@
                 showToast('جاري تحميل بيانات البراد الممسوح...', 'info');
             }
 
-            // Render initial UI immediately, then attach cloud sync
             refreshAllViews();
             initCloudSync();
         }
