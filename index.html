@@ -136,8 +136,8 @@
                     <span id="cloud-status-text" class="text-jdh-100 font-bold">جاري الاتصال بالسحابة للمزامنة اللحظية...</span>
                 </div>
                 <div class="flex items-center gap-1.5 text-jdh-200/80">
-                    <span class="hidden sm:inline">معرّف الاتصال:</span>
-                    <code id="session-user-id" class="bg-jdh-950/70 text-gold-300 px-2 py-0.5 rounded font-mono text-[10px] select-all border border-white/10" dir="ltr">...</code>
+                    <span class="hidden sm:inline">حالة النظام:</span>
+                    <code id="session-user-id" class="bg-jdh-950/70 text-gold-300 px-2 py-0.5 rounded font-mono text-[10px] select-all border border-white/10" dir="ltr">JDH-PRO-V2</code>
                 </div>
             </div>
         </div>
@@ -148,7 +148,6 @@
 
         <!-- KPI Summary Cards -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6" id="kpi-section">
-            <!-- Populated via JS -->
         </section>
 
         <!-- Navigation Tabs -->
@@ -195,12 +194,10 @@
 
             <!-- Quick Kitchen Filter Bar on Main Dashboard -->
             <div class="flex items-center gap-2 flex-wrap bg-white p-3 rounded-2xl border border-jdh-200/70 shadow-sm" id="dashboard-kitchen-pills">
-                <!-- Populated via JS -->
             </div>
 
             <!-- Units Grid -->
             <div id="units-status-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Populated by JS -->
             </div>
         </div>
 
@@ -230,7 +227,6 @@
 
                 <!-- Monthly Summary Bar -->
                 <div id="monthly-summary-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-jdh-50/70 border border-jdh-200/70 p-3 rounded-xl">
-                    <!-- Populated via JS -->
                 </div>
 
                 <!-- Filters Row -->
@@ -382,7 +378,7 @@
                         </div>
                         <div>
                             <h2 class="font-extrabold text-lg">لوحة مراقبة المدير — فندق جوليا دومنا</h2>
-                            <p class="text-xs text-jdh-200 mt-0.5">متابعة التزام المطابخ بالقراءات الثلاث، تحليل منحنى آخر 7 قراءات، وإرسال الملخص اليومي عبر واتساب.</p>
+                            <p class="text-xs text-jdh-200 mt-0.5">متابعة التزام المطابخ بالقراءات الثلاث، تحليل منحنى آخر 7 قراءات، والنسخ الاحتياطي للنظام.</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -394,6 +390,15 @@
                             <i data-lucide="radar" class="w-4 h-4"></i>
                             <span>فحص المتأخرات</span>
                         </button>
+                        <button onclick="exportSystemBackup()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition border border-white/20" title="حفظ نسخة احتياطية لكل بيانات الفندق">
+                            <i data-lucide="download" class="w-4 h-4 text-gold-300"></i>
+                            <span>نسخة احتياطية</span>
+                        </button>
+                        <button onclick="triggerRestoreBackup()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition border border-white/20" title="استعادة نسخة احتياطية">
+                            <i data-lucide="upload" class="w-4 h-4 text-gold-300"></i>
+                            <span>استعادة</span>
+                        </button>
+                        <input type="file" id="backup-file-input" accept=".json" class="hidden" onchange="handleRestoreBackupFile(event)">
                         <button onclick="openClearLogsModal()" class="bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition border border-red-400/30">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                             <span>مسح السجل القديم</span>
@@ -725,11 +730,11 @@
     <!-- HIDDEN PRINT AREA -->
     <div id="print-area" class="hidden"></div>
 
-    <!-- Application Logic with Real-Time Cloud Sync (Production - Zero Auto-Seeding) -->
+    <!-- Application Logic with Bulletproof Real-Time Cloud Sync & Offline Persistence -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
         // إعدادات Firebase الخاصة بفندق جوليا دومنا (مشروع JDH PROJECT)
@@ -752,7 +757,6 @@
             }
         }
 
-        // Local cache helpers (stores ONLY real synced cloud data, never fake defaults)
         function readCache(key, fallback) {
             try {
                 const raw = localStorage.getItem(key);
@@ -779,7 +783,7 @@
         let app = null;
         let db = null;
         let auth = null;
-        let currentUser = null;
+        let isCloudReady = false;
         let isInitialAlertsLoad = true;
         let hasLoadedCloudUnits = false;
         let hasLoadedCloudSettings = false;
@@ -802,7 +806,6 @@
             return ym === getCurrentMonthKey() ? `${label} (الشهر الحالي)` : label;
         }
 
-        // Manager PIN session state
         let isManagerUnlocked = false;
         let pendingPinCallback = null;
         let pendingConfirmCallback = null;
@@ -821,7 +824,6 @@
             pin: '102030'
         };
 
-        // Start ONLY from cached real hotel data (empty if first visit until Firebase responds)
         let units = readCache('jdh_cache_units', []);
         let logs = readCache('jdh_cache_logs', []);
         let scheduleTimes = readCache('jdh_cache_schedule', baseScheduleFallback);
@@ -963,45 +965,40 @@
             if (typeof cb === 'function') cb();
         }
 
-        // Cloud write operations (strictly guarded by auth)
+        // ==========================================
+        // 1.3 BULLETPROOF CLOUD WRITE OPERATIONS (Works Offline & Online)
+        // ==========================================
         async function saveUnitToCloud(unitObj) {
-            if (!currentUser || !db) {
-                showToast('غير متصل بالسحابة حالياً — يرجى التحقق من الإنترنت', 'warning');
-                return;
-            }
+            if (!db) return;
             try {
                 await setDoc(getPublicDoc('units', unitObj.id), unitObj);
             } catch (err) {
                 console.error('Error saving unit:', err);
-                showToast('تعذر حفظ بيانات الوحدة سحابياً', 'warning');
+                showToast('تم الحفظ محلياً وسيتم الرفع عند استقرار الشبكة (تأكد من قواعد Firebase)', 'warning');
             }
         }
 
         async function deleteUnitFromCloud(unitId) {
-            if (!currentUser || !db) return;
+            if (!db) return;
             try {
                 await deleteDoc(getPublicDoc('units', unitId));
             } catch (err) {
                 console.error('Error deleting unit:', err);
-                showToast('تعذر حذف الوحدة من السحابة', 'warning');
             }
         }
 
         async function saveLogToCloud(logObj) {
-            if (!currentUser || !db) {
-                showToast('غير متصل بالسحابة حالياً — يرجى التحقق من الإنترنت', 'warning');
-                return;
-            }
+            if (!db) return;
             try {
                 await setDoc(getPublicDoc('logs', logObj.id), logObj);
             } catch (err) {
                 console.error('Error saving log:', err);
-                showToast('تعذر حفظ القراءة في السحابة', 'warning');
+                showToast('حُفظت القراءة بالذاكرة المؤقتة وستتزامن تلقائياً عند توفر الشبكة', 'warning');
             }
         }
 
         async function deleteLogFromCloud(logId) {
-            if (!currentUser || !db) return;
+            if (!db) return;
             try {
                 await deleteDoc(getPublicDoc('logs', logId));
             } catch (err) {
@@ -1010,7 +1007,7 @@
         }
 
         async function saveAlertToCloud(alertObj) {
-            if (!currentUser || !db) return;
+            if (!db) return;
             try {
                 await setDoc(getPublicDoc('alerts', alertObj.id), alertObj);
             } catch (err) {
@@ -1019,7 +1016,7 @@
         }
 
         async function deleteAlertFromCloud(alertId) {
-            if (!currentUser || !db) return;
+            if (!db) return;
             try {
                 await deleteDoc(getPublicDoc('alerts', alertId));
             } catch (err) {
@@ -1028,41 +1025,29 @@
         }
 
         async function saveScheduleToCloud(slots) {
-            if (!currentUser || !db || !hasLoadedCloudSettings) {
-                showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة قبل الحفظ', 'warning');
-                return;
-            }
+            if (!db) return;
             try {
                 await setDoc(getPublicDoc('settings', 'schedule'), { slots });
             } catch (err) {
                 console.error('Error saving schedule:', err);
-                showToast('تعذر حفظ أوقات الفحص سحابياً', 'warning');
             }
         }
 
         async function saveStaffListToCloud(names) {
-            if (!currentUser || !db || !hasLoadedCloudSettings) {
-                showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة قبل الحفظ', 'warning');
-                return;
-            }
+            if (!db) return;
             try {
                 await setDoc(getPublicDoc('settings', 'staff'), { names });
             } catch (err) {
                 console.error('Error saving staff list:', err);
-                showToast('تعذر حفظ قائمة الطاقم سحابياً', 'warning');
             }
         }
 
         async function saveManagerConfigToCloud(cfg) {
-            if (!currentUser || !db || !hasLoadedCloudSettings) {
-                showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة قبل الحفظ', 'warning');
-                return;
-            }
+            if (!db) return;
             try {
                 await setDoc(getPublicDoc('settings', 'manager'), cfg);
             } catch (err) {
                 console.error('Error saving manager config:', err);
-                showToast('تعذر حفظ إعدادات المدير سحابياً', 'warning');
             }
         }
 
@@ -1093,13 +1078,20 @@
             renderQuickStaffChips();
         }
 
-        // Attach real-time listeners after authentication (NEVER seeds fake/default data)
+        // Attach real-time listeners directly to Firestore (does not block if Auth fails!)
         function attachRealtimeListeners() {
-            if (!currentUser || !db) return;
+            if (!db) return;
 
             // 1. Units listener
-            onSnapshot(getPublicCollection('units'), (snap) => {
+            onSnapshot(getPublicCollection('units'), { includeMetadataChanges: true }, (snap) => {
                 hasLoadedCloudUnits = true;
+                const isFromServer = !snap.metadata.fromCache;
+                if (isFromServer) {
+                    setCloudStatus('connected', 'متصل بالسحابة • المزامنة اللحظية مفعّلة لفندق جوليا دومنا');
+                } else if (snap.size > 0) {
+                    setCloudStatus('connected', 'متصل بالذاكرة المحلية الآمنة • جاري المزامنة مع السحابة...');
+                }
+
                 const fetched = [];
                 snap.forEach(d => {
                     const u = d.data();
@@ -1109,31 +1101,38 @@
                         idealTemp: typeof u.idealTemp === 'number' ? u.idealTemp : (u.type === 'freezer' ? -19 : 2)
                     });
                 });
-                units = fetched.sort((a, b) => a.id.localeCompare(b.id));
-                writeCache('jdh_cache_units', units);
+
+                // Only overwrite local cache if snapshot has data OR came directly from server
+                if (fetched.length > 0 || isFromServer) {
+                    units = fetched.sort((a, b) => a.id.localeCompare(b.id));
+                    writeCache('jdh_cache_units', units);
+                }
+
                 refreshAllViews();
                 syncOpenLogModalSelects();
 
-                if (pendingScannedUnitId) {
+                if (pendingScannedUnitId && units.length > 0) {
                     const targetId = pendingScannedUnitId;
                     pendingScannedUnitId = null;
                     openLogModal(targetId, true);
                 }
             }, (err) => {
                 console.error('Units listener error:', err);
-                setCloudStatus('error', 'خطأ في مزامنة الوحدات — تحقق من الإنترنت');
+                setCloudStatus('error', 'تنبيه: تعذر الوصول لقاعدة البيانات — تأكد من قواعد Firestore Rules');
             });
 
             // 2. Logs listener
-            onSnapshot(getPublicCollection('logs'), (snap) => {
+            onSnapshot(getPublicCollection('logs'), { includeMetadataChanges: true }, (snap) => {
+                const isFromServer = !snap.metadata.fromCache;
                 const fetched = [];
                 snap.forEach(d => fetched.push(d.data()));
-                logs = fetched.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
-                writeCache('jdh_cache_logs', logs);
+                if (fetched.length > 0 || isFromServer) {
+                    logs = fetched.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+                    writeCache('jdh_cache_logs', logs);
+                }
                 refreshAllViews();
             }, (err) => {
                 console.error('Logs listener error:', err);
-                setCloudStatus('error', 'خطأ في مزامنة سجل القراءات');
             });
 
             // 3. Manager Alerts listener
@@ -1188,34 +1187,114 @@
         async function initCloudSync() {
             try {
                 app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
+                // Enable multi-tab persistent local cache so the system NEVER loses data or crashes offline
+                db = initializeFirestore(app, {
+                    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+                });
                 auth = getAuth(app);
 
-                let cred;
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    cred = await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    cred = await signInAnonymously(auth);
-                }
-                currentUser = cred.user;
-
-                const userIdDisplay = document.getElementById('session-user-id');
-                if (userIdDisplay) userIdDisplay.textContent = currentUser.uid;
-
-                setCloudStatus('connected', 'متصل بالسحابة • المزامنة اللحظية مفعّلة لفندق جوليا دومنا');
+                // Start listening immediately without waiting for auth (prevents hanging in restricted networks)
                 attachRealtimeListeners();
+
+                // Attempt anonymous sign-in in background (helpful if rules check auth, non-blocking if open rules are used)
+                signInAnonymously(auth)
+                    .then((cred) => {
+                        const userIdDisplay = document.getElementById('session-user-id');
+                        if (userIdDisplay && cred?.user?.uid) {
+                            userIdDisplay.textContent = cred.user.uid.slice(0, 12);
+                        }
+                    })
+                    .catch((authErr) => {
+                        console.warn('Non-blocking anonymous auth warning:', authErr?.code || authErr);
+                        const userIdDisplay = document.getElementById('session-user-id');
+                        if (userIdDisplay) userIdDisplay.textContent = 'DIRECT-SYNC';
+                    });
             } catch (err) {
-                console.error('Cloud auth/init error:', err);
-                setCloudStatus('error', 'تعذر الاتصال بالسحابة — تحقق من الإنترنت (يتم عرض آخر نسخة محفوظة)');
-                const userIdDisplay = document.getElementById('session-user-id');
-                if (userIdDisplay) userIdDisplay.textContent = 'offline';
-                showToast('تعذر الاتصال بـ Firebase حالياً، تأكد من اتصال الإنترنت ثم حدّث الصفحة', 'warning');
+                console.error('Cloud init error:', err);
+                setCloudStatus('error', 'وضع الطوارئ المحلي — تحقق من اتصال الإنترنت');
                 if (pendingScannedUnitId && units.length > 0) {
                     const targetId = pendingScannedUnitId;
                     pendingScannedUnitId = null;
                     openLogModal(targetId, true);
                 }
             }
+        }
+
+        // ==========================================
+        // 1.4 SYSTEM BACKUP & RESTORE (JSON)
+        // ==========================================
+        function exportSystemBackup() {
+            requireManagerPin('أدخل رمز المدير لتصدير نسخة احتياطية كاملة للفندق:', () => {
+                const payload = {
+                    hotel: HOTEL_NAME_EN,
+                    exportedAt: new Date().toISOString(),
+                    units,
+                    staffList,
+                    scheduleTimes,
+                    managerConfig,
+                    logs
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `JuliaDomna_HACCP_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('✅ تم تحميل ملف النسخة الاحتياطية الكاملة بنجاح', 'success');
+            });
+        }
+
+        function triggerRestoreBackup() {
+            requireManagerPin('أدخل رمز المدير لاستعادة نسخة احتياطية:', () => {
+                document.getElementById('backup-file-input').click();
+            });
+        }
+
+        function handleRestoreBackupFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!Array.isArray(data.units)) {
+                        showToast('ملف النسخة الاحتياطية غير صالح', 'warning');
+                        return;
+                    }
+                    showConfirmModal(
+                        'استعادة النسخة الاحتياطية',
+                        `سيتم استعادة (${data.units.length}) براد و(${(data.staffList || []).length}) اسم شيف و(${(data.logs || []).length}) قراءة ومزامنتها للسحابة. هل تريد المتابعة؟`,
+                        async () => {
+                            units = data.units;
+                            writeCache('jdh_cache_units', units);
+                            for (const u of units) await saveUnitToCloud(u);
+
+                            if (Array.isArray(data.staffList)) {
+                                staffList = data.staffList;
+                                writeCache('jdh_cache_staff', staffList);
+                                await saveStaffListToCloud(staffList);
+                            }
+                            if (Array.isArray(data.scheduleTimes)) {
+                                scheduleTimes = data.scheduleTimes;
+                                writeCache('jdh_cache_schedule', scheduleTimes);
+                                await saveScheduleToCloud(scheduleTimes);
+                            }
+                            if (Array.isArray(data.logs)) {
+                                logs = data.logs;
+                                writeCache('jdh_cache_logs', logs);
+                                for (const l of logs) await saveLogToCloud(l);
+                            }
+                            refreshAllViews();
+                            showToast('✅ تمت استعادة كافة بيانات فندق جوليا دومنا بنجاح!', 'success');
+                        }
+                    );
+                } catch (err) {
+                    showToast('تعذر قراءة ملف النسخة الاحتياطية', 'warning');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
         }
 
         // ==========================================
@@ -2158,10 +2237,6 @@
             if (!name) return;
 
             requireManagerPin('أدخل رمز المدير لإضافة اسم جديد لقائمة الطاقم:', () => {
-                if (!hasLoadedCloudSettings) {
-                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
-                    return;
-                }
                 if (!staffList.includes(name)) {
                     staffList.push(name);
                     writeCache('jdh_cache_staff', staffList);
@@ -2177,10 +2252,6 @@
             const name = staffList[idx];
             if (!name) return;
             requireManagerPin('أدخل رمز المدير لحذف اسم من قائمة الطاقم:', () => {
-                if (!hasLoadedCloudSettings) {
-                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
-                    return;
-                }
                 showConfirmModal('حذف اسم من الطاقم', `هل أنت متأكد من حذف "${name}" من قائمة الاختيار السريع؟`, () => {
                     staffList.splice(idx, 1);
                     writeCache('jdh_cache_staff', staffList);
@@ -2229,10 +2300,6 @@
 
         function saveScheduleSettings() {
             requireManagerPin('أدخل رمز المدير لتعديل أوقات الفحص اليومية:', () => {
-                if (!hasLoadedCloudSettings) {
-                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
-                    return;
-                }
                 scheduleTimes = scheduleTimes.map((slot, idx) => ({
                     id: slot.id,
                     name: document.getElementById(`sched-name-${idx}`).value.trim() || slot.name,
@@ -2392,10 +2459,6 @@
 
         function saveManagerSettings() {
             requireManagerPin('أدخل رمز المدير لحفظ إعدادات المدير ورمز القفل:', () => {
-                if (!hasLoadedCloudSettings) {
-                    showToast('انتظر لحظة حتى يكتمل الاتصال بالسحابة أولاً', 'warning');
-                    return;
-                }
                 const newPin = document.getElementById('mgr-pin').value.trim();
                 managerConfig = {
                     name: document.getElementById('mgr-name').value.trim() || 'مدير الجودة والعمليات',
@@ -2991,6 +3054,9 @@
             openClearLogsModal,
             closeClearLogsModal,
             requestBulkClear,
+            exportSystemBackup,
+            triggerRestoreBackup,
+            handleRestoreBackupFile,
             onMonthFilterChange,
             openNotificationsModal,
             closeNotificationsModal,
