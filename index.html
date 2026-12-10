@@ -53,7 +53,7 @@
       background-color: #f6f4f5;
       color: #1e293b;
       -webkit-tap-highlight-color: transparent;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -87,10 +87,9 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- الشريط العلوي: هوية فندق جوليا دومنا واضحة ومرتبة -->
+  <!-- الشريط العلوي -->
   <header class="burgundy-header text-white sticky top-0 z-40 shadow-lg border-b border-gold-500/30">
     <div class="max-w-7xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <!-- شعار واسم الفندق كاملاً بوضوح -->
       <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-md shrink-0 text-burgundy-950">
           <i data-lucide="thermometer-snowflake" class="w-5 h-5"></i>
@@ -110,7 +109,6 @@
         </div>
       </div>
 
-      <!-- أزرار الإشعارات والإعدادات وقفل الإدارة -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="notifBellBtn" onclick="openNotifDrawer()" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition" title="سجل التنبيهات">
           <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5 text-gold-400"></i>
@@ -129,12 +127,12 @@
     </div>
 
     <!-- شريط حالة المزامنة السحابية -->
-    <div class="bg-burgundy-950/75 border-t border-white/10 px-3.5 py-1.5 text-[11px] flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span id="syncStatusText" class="text-rose-100 font-semibold">جاري الاتصال بسحابة فندق جوليا دومنا...</span>
+    <div class="bg-burgundy-950/75 border-t border-white/10 px-3.5 py-1.5 text-[11px] flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+        <span id="syncStatusText" class="text-rose-100 font-semibold truncate">جاري الاتصال بسحابة فندق جوليا دومنا...</span>
       </div>
-      <span class="text-gold-400/90 font-bold text-[10px]">HACCP • JDH</span>
+      <span class="text-[10px] font-bold text-gold-400/80 shrink-0">JDH • HACCP</span>
     </div>
   </header>
 
@@ -186,7 +184,6 @@
 
     <!-- 1. تبويب حالة البرادات -->
     <div id="tab-dashboard" class="space-y-3.5">
-      <!-- بطاقة التوجيه السريع + التاريخ -->
       <div class="bg-gradient-to-l from-burgundy-50 to-white border border-burgundy-200/80 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-3">
           <button onclick="openLiveQrScanner()" class="w-11 h-11 rounded-xl bg-burgundy-900 text-gold-400 flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition" title="مسح كود QR">
@@ -203,14 +200,11 @@
         </div>
       </div>
 
-      <!-- شريط فلتر المطابخ -->
       <div id="kitchenFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-      <!-- شبكة بطاقات البرادات -->
       <div id="unitsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </div>
 
-    <!-- 2. تبويب السجل الشهري (زر مسح السجل مخفي تماماً عن الموظفين العاديين) -->
+    <!-- 2. تبويب السجل الشهري -->
     <div id="tab-logs" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -230,14 +224,12 @@
             <button onclick="printMonthlyReport()" class="px-3 py-2 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
               <i data-lucide="printer" class="w-4 h-4"></i> طباعة التقرير
             </button>
-            <!-- هذا الزر لا يظهر أبداً إلا عند فتح وضع المدير -->
             <button id="adminPurgeLogsBtn" onclick="openPurgeModal()" class="hidden px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold flex items-center gap-1.5">
               <i data-lucide="trash-2" class="w-4 h-4"></i> مسح السجل القديم
             </button>
           </div>
         </div>
 
-        <!-- فلاتر البحث -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
           <select id="logFilterUnit" onchange="renderLogsTable()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold">
             <option value="all">جميع البرادات والمجمدات</option>
@@ -250,11 +242,9 @@
           <input type="text" id="logSearchChef" oninput="renderLogsTable()" placeholder="بحث باسم الشيف أو الملاحظات..." class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" />
         </div>
 
-        <!-- إحصائية سريعة للشهر -->
         <div id="monthlySummaryBanner" class="bg-burgundy-50/70 border border-burgundy-100 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-burgundy-950"></div>
       </div>
 
-      <!-- جدول القراءات -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-right text-xs">
@@ -290,9 +280,8 @@
       <div id="qrLabelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
 
-    <!-- 4. تبويب لوحة المدير والرقابة (مقفل بالكامل بكلمة السر) -->
+    <!-- 4. تبويب لوحة المدير والرقابة -->
     <div id="tab-manager" class="hidden space-y-4">
-      <!-- شريط التبويبات الفرعية داخل لوحة المدير -->
       <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap gap-1.5">
           <button onclick="switchManagerSubTab('today')" id="msub-today" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-burgundy-900 text-white">متابعة اليوم</button>
@@ -313,7 +302,6 @@
         </div>
       </div>
 
-      <!-- القسم الفرعي 1: متابعة اليوم (المأخوذ والمنسي) -->
       <div id="managerView-today" class="space-y-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -325,7 +313,6 @@
         <div id="managerTodayAuditList" class="space-y-3"></div>
       </div>
 
-      <!-- القسم الفرعي 2: سجل الشهر الكامل (يوم بيوم) -->
       <div id="managerView-monthMatrix" class="hidden space-y-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -342,16 +329,14 @@
         <div id="managerMonthMatrixList" class="space-y-2.5"></div>
       </div>
 
-      <!-- القسم الفرعي 3: التزام الشيفات -->
       <div id="managerView-chefs" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
         <h3 class="text-sm font-black text-burgundy-950">تقييم التزام طاقم المطبخ بالقياسات والأوقات</h3>
         <div id="managerChefsStats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </div>
 
-    <!-- 5. تبويب الإعدادات والوحدات (مقفل بالكامل بكلمة السر) -->
+    <!-- 5. تبويب الإعدادات والوحدات -->
     <div id="tab-settings" class="hidden space-y-4">
-      <!-- أ. إدارة البرادات والمجمدات -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -365,9 +350,7 @@
         <div id="settingsUnitsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- ب. إدارة طاقم الشيفات + الإجراءات التصحيحية -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- قائمة الشيفات -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <h3 class="text-sm font-black text-burgundy-950 flex items-center gap-2">
             <i data-lucide="chef-hat" class="w-4 h-4 text-burgundy-800"></i>
@@ -380,7 +363,6 @@
           <div id="settingsChefsList" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- الإجراءات التصحيحية المعتمدة -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <h3 class="text-sm font-black text-burgundy-950 flex items-center gap-2">
             <i data-lucide="clipboard-check" class="w-4 h-4 text-burgundy-800"></i>
@@ -394,7 +376,6 @@
         </div>
       </div>
 
-      <!-- ج. مواعيد الفحص اليومية + تغيير رمز الإدارة -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <h3 class="text-sm font-black text-burgundy-950">مواعيد الفحص اليومية (3 فترات)</h3>
@@ -414,38 +395,30 @@
     </div>
   </main>
 
-  <!-- شريط التنقل السفلي الثابت (السلايدر المثبّت في أسفل الشاشة دائماً) -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] no-print">
-    <div class="max-w-7xl mx-auto px-2 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar justify-between sm:justify-around">
-      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex-1 min-w-[72px] py-1.5 px-2 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-burgundy-900 text-white shadow-sm transition">
-        <i data-lucide="layout-grid" class="w-4 h-4"></i>
-        <span class="text-[11px] font-extrabold whitespace-nowrap">البرادات</span>
+  <!-- شريط التنقل السفلي الثابت (كبير، عريض، واحترافي يملأ العرض) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-6px_24px_rgba(0,0,0,0.08)] no-print">
+    <div class="w-full max-w-4xl mx-auto px-2.5 py-2 grid grid-cols-4 gap-2">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 bg-burgundy-900 text-white shadow-md transition">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span class="text-xs font-black tracking-tight">البرادات</span>
       </button>
 
-  <!-- شريط التنقل السفلي الثابت (4 تبويبات مرتبة بعرض متساوٍ تماماً) -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] no-print">
-    <div class="max-w-3xl mx-auto px-2 py-1.5 grid grid-cols-4 gap-1.5">
-      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-burgundy-900 text-white shadow-sm transition">
-        <i data-lucide="layout-grid" class="w-4 h-4"></i>
-        <span class="text-[10px] sm:text-xs font-extrabold leading-tight">البرادات</span>
+      <button onclick="switchTab('logs')" id="nav-logs" class="py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/70 transition">
+        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+        <span class="text-xs font-black tracking-tight">السجل</span>
       </button>
 
-      <button onclick="switchTab('logs')" id="nav-logs" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:bg-slate-100 transition">
-        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-        <span class="text-[10px] sm:text-xs font-extrabold leading-tight">السجل</span>
+      <button onclick="switchTab('qr')" id="nav-qr" class="py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/70 transition">
+        <i data-lucide="qr-code" class="w-5 h-5"></i>
+        <span class="text-xs font-black tracking-tight">ملصقات QR</span>
       </button>
 
-      <button onclick="switchTab('qr')" id="nav-qr" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:bg-slate-100 transition">
-        <i data-lucide="qr-code" class="w-4 h-4"></i>
-        <span class="text-[10px] sm:text-xs font-extrabold leading-tight">ملصقات QR</span>
-      </button>
-
-      <button onclick="switchTab('manager')" id="nav-manager" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:bg-slate-100 transition">
+      <button onclick="switchTab('manager')" id="nav-manager" class="py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/70 transition">
         <div class="flex items-center gap-0.5">
-          <i data-lucide="shield-alert" class="w-4 h-4"></i>
-          <i data-lucide="lock" class="w-2.5 h-2.5 text-burgundy-700"></i>
+          <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          <i data-lucide="lock" class="w-3 h-3 text-burgundy-700"></i>
         </div>
-        <span class="text-[10px] sm:text-xs font-extrabold leading-tight">الإدارة</span>
+        <span class="text-xs font-black tracking-tight">الإدارة</span>
       </button>
     </div>
   </nav>
@@ -486,7 +459,6 @@
           </div>
         </div>
 
-        <!-- إدخال درجة الحرارة -->
         <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-center space-y-2">
           <label class="block text-xs font-extrabold text-slate-700">درجة الحرارة المقاسة (°C) *</label>
           <div class="flex items-center justify-center gap-3">
@@ -497,7 +469,6 @@
           <div id="tempLiveBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold"></div>
         </div>
 
-        <!-- الإجراء التصحيحي (يظهر فقط عند المخالفة) -->
         <div id="correctiveActionBox" class="hidden bg-red-50 border border-red-200 rounded-2xl p-3 space-y-2">
           <p class="text-xs font-black text-red-700 flex items-center gap-1.5">
             <i data-lucide="alert-triangle" class="w-4 h-4"></i>
@@ -507,7 +478,6 @@
           <input type="text" id="readingActionNote" placeholder="تفاصيل إضافية للإجراء المتخذ (اختياري)..." class="w-full px-3 py-2 rounded-xl border border-red-200 bg-white text-xs" />
         </div>
 
-        <!-- اختيار الشيف -->
         <div>
           <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم الشيف المسؤول *</label>
           <div id="chefQuickChips" class="flex flex-wrap gap-1.5 mb-2"></div>
@@ -608,26 +578,28 @@
     </div>
   </div>
 
-  <!-- نافذة كلمة سر الإدارة -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center space-y-3.5">
-      <div class="w-12 h-12 rounded-2xl bg-burgundy-50 text-burgundy-900 flex items-center justify-center mx-auto">
-        <i data-lucide="lock" class="w-6 h-6"></i>
-      </div>
-      <div>
-        <h3 class="font-black text-sm text-burgundy-950">صلاحية إدارة فندق جوليا دومنا</h3>
-        <p class="text-xs text-slate-500 mt-0.5">أدخل رمز المدير للمتابعة</p>
-      </div>
-      <input type="password" id="pinInput" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter') confirmPinModal()" class="w-full text-center text-xl tracking-widest font-black py-2.5 rounded-xl border-2 border-burgundy-200 focus:border-burgundy-800 outline-none" dir="ltr" />
-      <p id="pinErrorMsg" class="hidden text-xs font-bold text-red-600">رمز المرور غير صحيح!</p>
-      <div class="flex gap-2">
-        <button onclick="confirmPinModal()" class="flex-1 py-2.5 rounded-xl bg-burgundy-900 text-white font-black text-xs">دخول</button>
-        <button onclick="closePinModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">إلغاء</button>
+  <!-- نافذة كلمة سر الإدارة (متمركزة في منتصف الشاشة تماماً) -->
+  <div id="pinModal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-xs overflow-y-auto">
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center space-y-3.5 border border-burgundy-100">
+        <div class="w-12 h-12 rounded-2xl bg-burgundy-50 text-burgundy-900 flex items-center justify-center mx-auto">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="font-black text-sm text-burgundy-950">صلاحية إدارة فندق جوليا دومنا</h3>
+          <p class="text-xs text-slate-500 mt-0.5">أدخل رمز المدير للمتابعة</p>
+        </div>
+        <input type="password" id="pinInput" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter') confirmPinModal()" class="w-full text-center text-xl tracking-widest font-black py-2.5 rounded-xl border-2 border-burgundy-200 focus:border-burgundy-800 outline-none" dir="ltr" />
+        <p id="pinErrorMsg" class="hidden text-xs font-bold text-red-600">رمز المرور غير صحيح!</p>
+        <div class="flex gap-2">
+          <button onclick="confirmPinModal()" class="flex-1 py-2.5 rounded-xl bg-burgundy-900 text-white font-black text-xs">دخول</button>
+          <button onclick="closePinModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">إلغاء</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة مسح السجل القديم (للإدارة فقط) -->
+  <!-- نافذة مسح السجل القديم -->
   <div id="purgeModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3.5">
       <h3 class="font-black text-sm text-red-700 flex items-center gap-2">
@@ -668,10 +640,7 @@
     </div>
   </div>
 
-  <!-- منطقة الطباعة المخفية -->
   <div id="printArea" class="hidden"></div>
-
-  <!-- إشعار Toast -->
   <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-burgundy-950 text-white text-xs font-extrabold shadow-xl border border-gold-500/40"></div>
 
   <!-- ربط Firebase Firestore -->
@@ -683,24 +652,27 @@
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDummyKeyReplaceIfNeeded",
-      authDomain: "jdh-project-haccp.firebaseapp.com",
-      projectId: "jdh-project-haccp",
-      storageBucket: "jdh-project-haccp.firebasestorage.app",
-      messagingSenderId: "100000000000",
-      appId: "1:100000000000:web:jdh00000000"
+      apiKey: "AIzaSyCQ4KX5gXQt6ZjmmqJ6im9X7z2tLUA3sPc",
+      authDomain: "jdh-project-de0a4.firebaseapp.com",
+      projectId: "jdh-project-de0a4",
+      storageBucket: "jdh-project-de0a4.firebasestorage.app",
+      messagingSenderId: "245058750336",
+      appId: "1:245058750336:web:de1d20b4056954818de365"
     };
 
-    // محاولة قراءة إعدادات Firebase المحفوظة إن وجدت في الصفحة أو استخدام الافتراضي
-    const activeConfig = window.__JDH_FIREBASE_CONFIG__ || firebaseConfig;
-    const app = initializeApp(activeConfig);
+    const setSyncUI = (ok, text) => {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncStatusText");
+      if (dot) dot.className = ok ? "w-2 h-2 rounded-full bg-emerald-400 shrink-0" : "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+      if (label) label.textContent = text;
+    };
+
+    const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     try {
       await enableIndexedDbPersistence(db);
-    } catch (e) {
-      // تجاهل في حال فتح أكثر من تبويب
-    }
+    } catch (e) {}
 
     const basePath = ["artifacts", "jdh-haccp-v1", "public", "data"];
     const unitsCol = collection(db, ...basePath, "units");
@@ -715,16 +687,14 @@
       saveSettings: (cfg) => setDoc(settingsDocRef, cfg, { merge: true })
     };
 
-    const setSyncUI = (ok, text) => {
-      const dot = document.getElementById("syncDot");
-      const label = document.getElementById("syncStatusText");
-      if (dot) dot.className = ok ? "w-2 h-2 rounded-full bg-emerald-400" : "w-2 h-2 rounded-full bg-red-400";
-      if (label) label.textContent = text;
-    };
-
     onSnapshot(unitsCol, (snap) => {
       const list = [];
-      snap.forEach((d) => list.push(d.data()));
+      snap.forEach((d) => {
+        const item = d.data();
+        if (!item.id) item.id = d.id;
+        if (!item.code && item.tag) item.code = item.tag;
+        list.push(item);
+      });
       list.sort((a, b) => (a.code || "").localeCompare(b.code || ""));
       window.state.units = list;
       window.state.cloudLoaded.units = true;
@@ -732,12 +702,16 @@
       setSyncUI(true, "متصل بالسحابة • المزامنة اللحظية مفعّلة لفندق جوليا دومنا");
       window.onCloudDataUpdated();
     }, (err) => {
-      setSyncUI(false, "وضع العمل المحلي (سيتم المزامنة فور عودة الشبكة)");
+      setSyncUI(false, "تعذر الاتصال بالسحابة — تحقق من اتصال الإنترنت");
     });
 
     onSnapshot(readingsCol, (snap) => {
       const list = [];
-      snap.forEach((d) => list.push(d.data()));
+      snap.forEach((d) => {
+        const item = d.data();
+        if (!item.id) item.id = d.id;
+        list.push(item);
+      });
       list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
       window.state.readings = list;
       window.state.cloudLoaded.readings = true;
@@ -762,7 +736,7 @@
     });
   </script>
 
-  <!-- منطق التطبيق الكامل -->
+  <!-- منطق التطبيق -->
   <script>
     const DEFAULT_SLOTS = [
       { id: "slot1", label: "قراءة 1 (الصباحية)", time: "08:00" },
@@ -806,6 +780,10 @@
     let pinCallback = null;
     let html5QrScanner = null;
 
+    function getUnitCode(u) {
+      return u?.code || u?.tag || "UNIT";
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toastBox");
       el.textContent = msg;
@@ -835,7 +813,6 @@
       return temp >= Number(unit.minTemp) && temp <= Number(unit.maxTemp);
     }
 
-    // التحقق من رمز المدير قبل تنفيذ أي إجراء محمي
     function requireAdmin(callback) {
       if (window.state.isAdmin) {
         callback();
@@ -907,7 +884,6 @@
       lucide.createIcons();
     }
 
-    // التنقل بين التبويبات مع حماية تبويبات المدير والإعدادات
     function switchTab(tabName) {
       if ((tabName === "manager" || tabName === "settings") && !window.state.isAdmin) {
         requireAdmin(() => switchTab(tabName));
@@ -921,9 +897,9 @@
         if (panel) panel.classList.toggle("hidden", t !== tabName);
         if (navBtn) {
           if (t === tabName) {
-            navBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-burgundy-900 text-white shadow-sm transition";
+            navBtn.className = "py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 bg-burgundy-900 text-white shadow-md transition";
           } else {
-            navBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:bg-slate-100 transition";
+            navBtn.className = "py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/70 transition";
           }
         }
       });
@@ -952,7 +928,6 @@
       lucide.createIcons();
     }
 
-    // تحديث الواجهة عند وصول بيانات السحابة
     window.onCloudDataUpdated = function () {
       renderStats();
       renderKitchenFilters();
@@ -968,7 +943,6 @@
       if (window.state.activeTab === "settings") renderSettingsPanel();
       renderNotifications();
 
-      // إذا فُتح الرابط عبر مسح QR خارجي، ننتظر تحميل الوحدات الحقيقية أولاً
       if (window.state.pendingQrUnitId && window.state.units.length > 0) {
         const targetId = window.state.pendingQrUnitId;
         window.state.pendingQrUnitId = null;
@@ -1028,6 +1002,7 @@
       }
 
       grid.innerHTML = filtered.map((u) => {
+        const code = getUnitCode(u);
         const unitReadings = window.state.readings.filter((r) => r.unitId === u.id);
         const latest = unitReadings[0];
         const todayUnitReadings = unitReadings.filter((r) => r.dateStr === today);
@@ -1037,7 +1012,7 @@
             <div class="bg-slate-100 rounded-2xl p-4 border-2 border-slate-300 opacity-85 flex flex-col justify-between gap-3">
               <div class="flex items-start justify-between">
                 <div>
-                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-700 text-white text-[11px] font-black">${u.code}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-700 text-white text-[11px] font-black">${code}</span>
                   <h3 class="text-base font-black text-slate-800 mt-1.5">${u.name}</h3>
                   <p class="text-xs text-slate-500 font-semibold">${u.kitchen} ${u.location ? `— (${u.location})` : ""}</p>
                 </div>
@@ -1081,7 +1056,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-lg bg-burgundy-50 text-burgundy-900 border border-burgundy-200 text-[11px] font-black">${u.code}</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-burgundy-50 text-burgundy-900 border border-burgundy-200 text-[11px] font-black">${code}</span>
                   <span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 text-[10px] font-bold">${u.type === 'freezer' ? 'مجمد / فريزر' : 'براد تبريد'}</span>
                 </div>
                 <h3 class="text-base font-black text-slate-900 mt-1.5">${u.name}</h3>
@@ -1114,7 +1089,6 @@
       }).join("");
     }
 
-    // نافذة تسجيل القراءة
     function openReadingModal(preselectUnitId = null) {
       if (!window.state.units.length) {
         showToast("يرجى إضافة براد واحد على الأقل أولاً");
@@ -1122,7 +1096,7 @@
       }
       const unitSelect = document.getElementById("readingUnitSelect");
       const activeUnits = window.state.units.filter((u) => !u.outOfService);
-      unitSelect.innerHTML = activeUnits.map((u) => `<option value="${u.id}">${u.name} (${u.code}) — ${u.kitchen}</option>`).join("");
+      unitSelect.innerHTML = activeUnits.map((u) => `<option value="${u.id}">${u.name} (${getUnitCode(u)}) — ${u.kitchen}</option>`).join("");
 
       if (preselectUnitId && activeUnits.some((u) => u.id === preselectUnitId)) {
         unitSelect.value = preselectUnitId;
@@ -1131,7 +1105,6 @@
       const slotSelect = document.getElementById("readingSlotSelect");
       slotSelect.innerHTML = window.state.slots.map((s) => `<option value="${s.id}">${s.label} — الساعة ${s.time}</option>`).join("");
 
-      // تحديد الفترة الأقرب تلقائياً
       const hr = new Date().getHours();
       if (hr < 13 && window.state.slots[0]) slotSelect.value = window.state.slots[0].id;
       else if (hr < 20 && window.state.slots[1]) slotSelect.value = window.state.slots[1].id;
@@ -1232,7 +1205,7 @@
       const reading = {
         id: `rd_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         unitId: unit.id,
-        unitCode: unit.code,
+        unitCode: getUnitCode(unit),
         unitName: unit.name,
         kitchen: unit.kitchen,
         slotId: slot.id,
@@ -1254,7 +1227,6 @@
       showToast(safe ? "تم حفظ واعتماد القراءة بنجاح ✓" : "تم تسجيل القراءة مع تنبيه المخالفة");
     }
 
-    // السجل الشهري
     function populateMonthSelectors() {
       const monthsSet = new Set([getCurrentMonthKey()]);
       window.state.readings.forEach((r) => {
@@ -1281,7 +1253,7 @@
       if (unitFilter) {
         const prevUnit = unitFilter.value;
         unitFilter.innerHTML = `<option value="all">جميع البرادات والمجمدات</option>` +
-          window.state.units.map((u) => `<option value="${u.id}">${u.name} (${u.code})</option>`).join("");
+          window.state.units.map((u) => `<option value="${u.id}">${u.name} (${getUnitCode(u)})</option>`).join("");
         if (prevUnit) unitFilter.value = prevUnit;
       }
     }
@@ -1323,7 +1295,7 @@
       tbody.innerHTML = rows.map((r) => `
         <tr class="hover:bg-slate-50">
           <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${r.dateStr}<br><span class="text-[10px] text-slate-400">${r.timeStr}</span></td>
-          <td class="py-2.5 px-3 font-extrabold text-burgundy-950">${r.unitName} <span class="text-[10px] text-slate-400">(${r.unitCode})</span><br><span class="text-[10px] text-slate-500">${r.kitchen}</span></td>
+          <td class="py-2.5 px-3 font-extrabold text-burgundy-950">${r.unitName} <span class="text-[10px] text-slate-400">(${r.unitCode || ''})</span><br><span class="text-[10px] text-slate-500">${r.kitchen}</span></td>
           <td class="py-2.5 px-3 font-semibold text-slate-600">${r.slotLabel}</td>
           <td class="py-2.5 px-3 font-black text-sm ${r.isSafe ? 'text-emerald-600' : 'text-red-600'}" dir="ltr">${Number(r.temp).toFixed(1)}°C</td>
           <td class="py-2.5 px-3">${r.isSafe ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">مطابق</span>' : '<span class="px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-bold text-[10px]">مخالفة</span>'}</td>
@@ -1381,7 +1353,7 @@
       const csvLines = [
         "\uFEFF" + headers.join(","),
         ...rows.map((r) => [
-          r.dateStr, r.timeStr, r.unitCode, `"${r.unitName}"`, `"${r.kitchen}"`, `"${r.slotLabel}"`,
+          r.dateStr, r.timeStr, r.unitCode || "", `"${r.unitName}"`, `"${r.kitchen}"`, `"${r.slotLabel}"`,
           r.temp, r.isSafe ? "مطابق" : "مخالف", `"${r.chef}"`, `"${r.correctiveAction || ''}"`, `"${r.notes || ''}"`
         ].join(","))
       ];
@@ -1421,7 +1393,7 @@
               ${rows.map((r) => `
                 <tr>
                   <td style="border:1px solid #cbd5e1; padding:5px;">${r.dateStr} (${r.timeStr})</td>
-                  <td style="border:1px solid #cbd5e1; padding:5px;">${r.unitName} (${r.unitCode})</td>
+                  <td style="border:1px solid #cbd5e1; padding:5px;">${r.unitName} (${r.unitCode || ''})</td>
                   <td style="border:1px solid #cbd5e1; padding:5px;">${r.slotLabel}</td>
                   <td style="border:1px solid #cbd5e1; padding:5px; font-weight:bold;">${Number(r.temp).toFixed(1)}°C</td>
                   <td style="border:1px solid #cbd5e1; padding:5px;">${r.isSafe ? 'مطابق' : 'مخالفة'}</td>
@@ -1438,7 +1410,6 @@
       window.print();
     }
 
-    // ملصقات QR
     function renderQrLabels() {
       const grid = document.getElementById("qrLabelsGrid");
       const baseUrl = window.location.href.split("?")[0];
@@ -1446,7 +1417,7 @@
         <div class="bg-white rounded-2xl p-4 border-2 border-burgundy-200 shadow-sm flex flex-col items-center text-center gap-2">
           <span class="text-[10px] font-black tracking-wider text-burgundy-900 bg-burgundy-50 px-3 py-0.5 rounded-full border border-burgundy-200">فندق جوليا دومنا • HACCP</span>
           <h3 class="text-sm font-black text-slate-900">${u.name}</h3>
-          <p class="text-xs font-bold text-slate-500">${u.code} — ${u.kitchen}</p>
+          <p class="text-xs font-bold text-slate-500">${getUnitCode(u)} — ${u.kitchen}</p>
           <div id="qrBox_${u.id}" class="p-2.5 bg-white border border-slate-200 rounded-xl my-1"></div>
           <p class="text-[11px] font-extrabold text-burgundy-800">النطاق الآمن: ${u.minTemp}°C إلى ${u.maxTemp}°C</p>
         </div>
@@ -1474,7 +1445,6 @@
       window.print();
     }
 
-    // ماسح QR بالكاميرا
     function openLiveQrScanner() {
       document.getElementById("qrScannerModal").classList.remove("hidden");
       setTimeout(() => {
@@ -1492,7 +1462,7 @@
                 return;
               }
             } catch {}
-            const byCode = window.state.units.find((u) => decodedText.includes(u.id) || decodedText.includes(u.code));
+            const byCode = window.state.units.find((u) => decodedText.includes(u.id) || decodedText.includes(getUnitCode(u)));
             if (byCode) openReadingModal(byCode.id);
             else showToast("تم مسح الكود ولكن لم يتم التعرف على البراد");
           },
@@ -1511,7 +1481,6 @@
       }
     }
 
-    // لوحة المدير والرقابة
     function switchManagerSubTab(sub) {
       ["today", "monthMatrix", "chefs"].forEach((s) => {
         document.getElementById(`managerView-${s}`).classList.toggle("hidden", s !== sub);
@@ -1557,7 +1526,7 @@
         return `
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between">
-              <h4 class="text-sm font-black text-burgundy-950">${u.name} (${u.code}) — <span class="text-slate-500 font-semibold">${u.kitchen}</span></h4>
+              <h4 class="text-sm font-black text-burgundy-950">${u.name} (${getUnitCode(u)}) — <span class="text-slate-500 font-semibold">${u.kitchen}</span></h4>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2">${slotsHtml}</div>
           </div>`;
@@ -1686,14 +1655,13 @@
       reader.readAsText(file);
     }
 
-    // لوحة الإعدادات والوحدات
     function renderSettingsPanel() {
       const unitsList = document.getElementById("settingsUnitsList");
       unitsList.innerHTML = window.state.units.map((u) => `
         <div class="p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2 ${u.outOfService ? 'bg-amber-50/50' : 'bg-slate-50'}">
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="text-xs font-black text-burgundy-900">${u.code}</span>
+              <span class="text-xs font-black text-burgundy-900">${getUnitCode(u)}</span>
               <span class="text-sm font-black text-slate-900">${u.name}</span>
               ${u.outOfService ? '<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-bold">خارج الخدمة</span>' : ''}
             </div>
@@ -1738,7 +1706,7 @@
         if (editId) {
           const u = window.state.units.find((item) => item.id === editId);
           document.getElementById("unitModalTitle").textContent = "تعديل بيانات البراد / المجمد";
-          document.getElementById("unitCodeInput").value = u.code;
+          document.getElementById("unitCodeInput").value = getUnitCode(u);
           document.getElementById("unitTypeInput").value = u.type;
           document.getElementById("unitNameInput").value = u.name;
           document.getElementById("unitKitchenInput").value = u.kitchen;
@@ -1859,7 +1827,6 @@
       showToast("تم تحديث رمز الإدارة بنجاح");
     }
 
-    // درج التنبيهات (مقفل للمدير فقط عند المسح أو المراجعة)
     function openNotifDrawer() {
       renderNotifications();
       document.getElementById("notifDrawer").classList.remove("hidden");
@@ -1888,7 +1855,7 @@
       box.innerHTML = alerts.map((a) => `
         <div class="p-3 rounded-2xl bg-red-50 border border-red-200 space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-red-800">${a.unitName} (${a.unitCode})</span>
+            <span class="text-xs font-black text-red-800">${a.unitName} (${a.unitCode || ''})</span>
             <span class="text-sm font-black text-red-600" dir="ltr">${Number(a.temp).toFixed(1)}°C</span>
           </div>
           <p class="text-[11px] text-slate-700 font-bold">الشيف: ${a.chef} • ${a.dateStr} (${a.timeStr})</p>
@@ -1915,7 +1882,6 @@
       });
     }
 
-    // تهيئة أولية عند فتح الصفحة
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("todayDateLabel").textContent = new Date().toLocaleDateString("ar-SY", {
         weekday: "long", year: "numeric", month: "long", day: "numeric"
