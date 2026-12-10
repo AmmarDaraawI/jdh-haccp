@@ -1439,10 +1439,28 @@
     }
 
     function printQrLabels() {
+      const baseUrl = window.location.href.split("?")[0];
       const printArea = document.getElementById("printArea");
-      printArea.innerHTML = `<div dir="rtl" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px; font-family: Cairo, sans-serif;">` +
-        document.getElementById("qrLabelsGrid").innerHTML + `</div>`;
-      window.print();
+      const cardsHtml = window.state.units.map((u) => {
+        const box = document.getElementById(`qrBox_${u.id}`);
+        const canvas = box ? box.querySelector("canvas") : null;
+        const img = box ? box.querySelector("img") : null;
+        const dataUrl = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+        return `
+          <div style="border:2px solid #f4a9bf; border-radius:16px; padding:16px; text-align:center; background:#fff; break-inside:avoid;">
+            <span style="display:inline-block; font-size:10px; font-weight:900; color:#560d25; background:#fdf2f5; padding:2px 10px; border-radius:999px; border:1px solid #f4a9bf;">فندق جوليا دومنا • HACCP</span>
+            <h3 style="margin:8px 0 4px; font-size:15px; font-weight:900; color:#0f172a;">${u.name}</h3>
+            <p style="margin:0 0 8px; font-size:12px; font-weight:700; color:#64748b;">${getUnitCode(u)} — ${u.kitchen}</p>
+            <div style="display:inline-block; padding:8px; border:1px solid #e2e8f0; border-radius:12px; background:#fff;">
+              ${dataUrl ? `<img src="${dataUrl}" style="width:140px; height:140px; display:block;" />` : `<p style="font-size:11px;">${baseUrl}?unit=${u.id}</p>`}
+            </div>
+            <p style="margin:8px 0 0; font-size:11px; font-weight:800; color:#721331;">النطاق الآمن: ${u.minTemp}°C إلى ${u.maxTemp}°C</p>
+          </div>
+        `;
+      }).join("");
+
+      printArea.innerHTML = `<div dir="rtl" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px; font-family: Cairo, sans-serif;">${cardsHtml}</div>`;
+      setTimeout(() => window.print(), 150);
     }
 
     function openLiveQrScanner() {
